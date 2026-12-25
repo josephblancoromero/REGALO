@@ -1,0 +1,80 @@
+<div id="correo" aria-hidden="true" hidden>
+  <div class="correo-estuche">
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <linearGradient id="correo-oro" x1="0" y1="0" x2="1" y2=".2">
+          <stop stop-color="#e6aa54"/><stop offset=".25" stop-color="#fff0ba"/>
+          <stop offset=".56" stop-color="#e8b662"/><stop offset=".8" stop-color="#fff0b8"/>
+          <stop offset="1" stop-color="#dc9538"/>
+        </linearGradient>
+        <linearGradient id="correo-rojo" x1=".33" y1="0" x2=".67" y2="1">
+          <stop stop-color="#ef5742"/><stop offset=".6" stop-color="#c62631"/><stop offset="1" stop-color="#861331"/>
+        </linearGradient>
+        <radialGradient id="correo-cera" cx=".34" cy=".23" r=".78">
+          <stop stop-color="#ff9a6d"/><stop offset=".28" stop-color="#e94135"/>
+          <stop offset=".7" stop-color="#c61b2a"/><stop offset=".92" stop-color="#85132a"/>
+          <stop offset="1" stop-color="#ec492a"/>
+        </radialGradient>
+        <pattern id="correo-trama" width="4" height="4" patternUnits="userSpaceOnUse">
+          <path d="M0 0 4 4M4 0 0 4" stroke="#ffdb95" stroke-width=".35" opacity=".25"/>
+        </pattern>
+        <path id="correo-tapa" d="M0 6Q0 0 7 0H353Q360 0 360 6L194 136Q180 147 166 136Z"/>
+        <path id="correo-bolsillo" d="M0 222V5L180 141 360 5V222Q360 230 352 230H8Q0 230 0 222Z"/>
+        <path id="correo-estrella" d="M0-8Q.9-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8"/>
+        <g id="correo-rama" fill="#ffda94">
+          <path d="M0 0Q35-6 77-30Q42-7 0 1ZM8 0Q12-13 26-15Q19-3 8 0M22-4Q37-8 44 0Q31 2 22-4M31-8Q38-24 49-26Q44-13 31-8M45-13Q57-20 69-13Q60-8 45-13M56-19Q57-29 72-36Q67-24 56-19M69-25Q79-36 91-33Q85-26 69-25"/>
+          <circle cx="48" cy="-26" r="2"/><circle cx="70" cy="-7" r="1.6"/>
+          <use href="#correo-estrella" x="93" y="-20"/>
+        </g>
+      </defs>
+    </svg>
+    <div class="correo-dorso correo-cae">
+      <div class="correo-solapa">
+        <svg viewBox="0 0 360 230">
+          <use href="#correo-tapa" fill="#831331" stroke="#f5a046" stroke-width="2"/>
+          <use href="#correo-tapa" fill="url(#correo-trama)"/>
+          <path d="M14 6 168 126Q180 135 192 126L346 6Z" stroke="url(#correo-oro)" fill="none" stroke-width="1.3"/>
+        </svg>
+      </div>
+    </div>
+    <div class="correo-hoja">
+      <span>Amor,</span>
+      <svg viewBox="0 0 240 72" fill="none">
+        <path d="M0 4H240M0 20H230M0 36H239M0 52H181" stroke="#9e6255" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+      </svg>
+    </div>
+    <div class="correo-frente correo-cae">
+      <svg viewBox="0 0 360 230">
+        <use href="#correo-bolsillo" fill="url(#correo-rojo)"/>
+        <path d="M0 223 161 103Q180 90 199 103L360 223V197L188 93H172L0 197Z" opacity=".2" fill="#58061c"/>
+        <path d="M0 222 163 107Q180 95 197 107L360 222Q360 230 352 230H8Q0 230 0 222Z" fill="url(#correo-rojo)" stroke="#ef6e54" stroke-width=".9"/>
+        <use href="#correo-bolsillo" fill="url(#correo-trama)"/>
+        <path d="M8 22V213Q8 222 16 222H344Q352 222 352 213V22M8 216 148 119M352 216 212 119" fill="none" stroke="url(#correo-oro)" stroke-width="1"/>
+        <g fill="#ffdc92">
+          <use href="#correo-rama" transform="translate(190 197)"/>
+          <use href="#correo-rama" transform="translate(170 197) scale(-1 1)"/>
+          <use href="#correo-estrella" x="180" y="196"/>
+        </g>
+      </svg>
+      <div class="correo-solapa">
+        <svg viewBox="0 0 360 230">
+          <use href="#correo-tapa" y="4" fill="#5e001b" opacity=".35"/>
+          <use href="#correo-tapa" fill="url(#correo-rojo)" stroke="#f7875d"/>
+          <use href="#correo-tapa" fill="url(#correo-trama)"/>
+          <path d="M14 6 168 126Q180 135 192 126L346 6Z" fill="none" stroke="url(#correo-oro)" stroke-width="1.6"/>
+          <use href="#correo-estrella" x="180" y="48" fill="#ffe7ae"/>
+          <path d="M124 48H168M192 48H236" stroke="url(#correo-oro)"/>
+        </svg>
+      </div>
+      <svg class="correo-sello" viewBox="-44 -44 88 88">
+        <path d="M-3-38Q7-41 17-35C28-29 34-30 36-15Q42 0 36 10C33 18 35 26 22 30Q14 35 6 37C-4 39-8 36-18 35Q-31 32-34 21C-36 12-42 10-39-2Q-41-12-34-20C-28-28-30-30-19-33Z" fill="url(#correo-cera)" stroke="#ed7844"/>
+        <circle r="31.5" stroke="#8b0c26" stroke-width="2" fill="none"/>
+        <circle r="30" stroke="url(#correo-oro)" stroke-width="1.5" fill="url(#correo-cera)"/>
+        <circle r="26" fill="none" stroke="#ffcf8f" stroke-width="1.7" stroke-linecap="round" stroke-dasharray=".1 5"/>
+        <path d="M0 18C-6 11-19 4-18-6C-18-16-6-19 0-9C6-19 18-16 18-6C19 3 8 10 0 18Z" fill="#790d21" transform="translate(0 2.4)"/>
+        <path d="M0 18C-6 11-19 4-18-6C-18-16-6-19 0-9C6-19 18-16 18-6C19 3 8 10 0 18Z" fill="url(#correo-oro)" stroke="#fff6d3" stroke-width=".8"/>
+        <path d="M-14-5Q-14-12-8-11" fill="none" stroke="#fff7d9" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</div>

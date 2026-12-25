@@ -1,0 +1,109 @@
+/* La hoja queda entre el dorso y el bolsillo mientras se abre el sobre. */
+#correo {
+  --correo-tiempo: 1.6s;
+  position: fixed;
+  z-index: 6;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#correo:not([hidden]) { display: grid; place-items: center; }
+#correo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 45% at center, #ffb84240, transparent);
+  animation: correo-halo var(--correo-tiempo) both;
+}
+#correo .correo-estuche {
+  position: relative;
+  width: min(78vw, 74vh, 440px);
+  aspect-ratio: 36/23;
+  font-size: min(7.8vw, 7.4vh, 44px);
+  animation: correo-entrada var(--correo-tiempo) both;
+}
+#correo .correo-cae, #correo .correo-solapa {
+  position: absolute;
+  inset: 0;
+}
+#correo .correo-cae {
+  animation: correo-caida var(--correo-tiempo) both;
+  perspective: 1100px;
+  perspective-origin: 50% 0;
+}
+#correo .correo-dorso {
+  background: linear-gradient(#650d23, #972231 26%, #6e101e);
+  border-radius: .2em;
+  box-shadow: 0 .55em .95em #1308177a;
+}
+#correo .correo-solapa {
+  transform-origin: top center;
+  animation: correo-desplegar var(--correo-tiempo) both;
+}
+#correo .correo-frente .correo-solapa { backface-visibility: hidden; }
+#correo .correo-cae svg:not(.correo-sello) {
+  position: absolute;
+  width: 100%;
+  inset: 0;
+  overflow: visible;
+}
+#correo .correo-sello {
+  position: absolute;
+  width: 24%;
+  top: 38%;
+  left: 38%;
+  filter: drop-shadow(0 .11em .09em #59051cb8);
+  animation: correo-lacre var(--correo-tiempo) both;
+}
+#correo .correo-hoja {
+  position: absolute;
+  inset: 4% 6%;
+  padding: .7em;
+  border-radius: .21em;
+  outline: 1px solid #b98b51a6;
+  outline-offset: -.23em;
+  background: radial-gradient(#fffdf6, #fff9ea 68%, #f6e5c6);
+  box-shadow: 0 .1em .55em #490f2445;
+  animation: correo-subir var(--correo-tiempo) both;
+}
+#correo .correo-hoja span {
+  display: block;
+  font: 400 1.42em/1.35 var(--manuscrita);
+  text-align: center;
+  color: var(--granate);
+}
+#correo .correo-hoja svg { width: 93%; margin-top: .18em; }
+@keyframes correo-entrada {
+  0% { opacity: 0; transform: translateY(88%) scale(.45) rotate(-12deg); }
+  16% { opacity: 1; transform: translateY(-4%) scale(1.03) rotate(2deg); }
+  25%, 100% { transform: none; }
+}
+@keyframes correo-halo {
+  0%, 100% { opacity: 0; }
+  30%, 70% { opacity: 1; }
+}
+@keyframes correo-lacre {
+  0%, 20% { transform: none; }
+  25% { transform: scale(1.13) rotate(-6deg); opacity: 1; }
+  33%, 100% { transform: scale(.42) translateY(25%); opacity: 0; }
+}
+@keyframes correo-desplegar {
+  0%, 29% { transform: rotateX(0); }
+  55%, 100% { transform: rotateX(179.9deg); }
+}
+@keyframes correo-caida {
+  0%, 40% { transform: translateY(0); }
+  67% { transform: translateY(34%); opacity: 1; }
+  92%, 100% { transform: translateY(210%) rotate(6deg); opacity: 0; }
+}
+@keyframes correo-subir {
+  0%, 38% { transform: translateY(1%); }
+  62% { transform: translateY(-53%); }
+  72% { transform: translateY(-49%) scale(1.02); }
+  81% { opacity: 1; }
+  100% { transform: translateY(0) scale(1.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #correo:not([hidden]) { display: none; }
+  #correo *, #correo::before { animation: none; }
+}

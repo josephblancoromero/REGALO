@@ -1,1 +1,285 @@
-
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#091930">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Una carta, tres regalos y un deseo de Navidad para mi amor.">
+  <title>Feliz Navidad, mi amor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ba263a' d='M16 29C-13 10 9-4 16 8C23-4 45 10 16 29Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="sobre.css">
+  <link rel="stylesheet" href="sorpresas.css">
+</head>
+<body>
+  <svg class="recursos" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="rojo" x2=".45" y2="1">
+        <stop stop-color="#ff8c72"/><stop offset=".36" stop-color="#f34d43"/><stop offset="1" stop-color="#b41927"/>
+      </linearGradient>
+      <path id="corazon" d="M0 12C-3 9-15 2-14-6C-13-14-3-14 0-7C4-15 14-13 14-6C15 0 7 6 0 12Z" fill="url(#rojo)" stroke="#ffd09c" stroke-width=".8"/>
+      <g id="ramita" fill="currentColor">
+        <path d="M-17 3Q-43 10-78-5Q-43 8-17 1Z"/>
+        <path d="M-22 3Q-32-10-42-9Q-37 0-22 3M-33 5Q-44 14-54 10Q-44 2-33 5M-45 3Q-49-9-62-11Q-55 0-45 3M-55 1Q-65 7-74 4Q-66-2-55 1M-65-1Q-70-11-82-11Q-76-5-65-1"/>
+        <circle cx="-86" cy="-1" r="1.7"/>
+        <path d="M-102-8Q-101-1-96-1Q-101 0-102 6Q-103 0-108-1Q-103-1-102-8"/>
+      </g>
+      <symbol id="ramas" viewBox="0 0 220 36">
+        <g transform="translate(110 18)">
+          <use href="#ramita"/><use href="#ramita" transform="scale(-1 1)"/>
+          <use href="#corazon" transform="rotate(-6)"/>
+        </g>
+      </symbol>
+      <symbol id="estrella" viewBox="0 0 24 32">
+        <path d="M12 0Q13 15 24 16Q13 17 12 32Q11 17 0 16Q11 15 12 0" fill="currentColor"/>
+      </symbol>
+      <symbol id="cerrar" viewBox="0 0 24 24">
+        <path d="M6 6 18 18M18 6 6 18"/>
+      </symbol>
+      <symbol id="paquete" viewBox="0 0 24 24">
+        <path d="M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7C12 3.7 6 .1 5 4s7 3 7 3c0-3.3 6-6.9 7-3s-7 3-7 3Z"/>
+      </symbol>
+      <symbol id="cristal" viewBox="0 0 24 24">
+        <path d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3" id="eje"/>
+        <use href="#eje" transform="rotate(60 12 12)"/><use href="#eje" transform="rotate(-60 12 12)"/>
+      </symbol>
+    </defs>
+  </svg>
+  <picture class="invierno" aria-hidden="true">
+    <source media="(min-aspect-ratio: 63/100)" srcset="assets/invierno.webp">
+    <img src="assets/abrazos.jpg" fetchpriority="high" alt="">
+  </picture>
+  <div class="nieve" aria-hidden="true"></div>
+  <canvas id="magia" aria-hidden="true"></canvas>
+  <audio id="melodia" src="assets/nochebuena.mp3" loop preload="none"></audio>
+  <button hidden id="musica" class="redondo" aria-label="Música" aria-pressed="false" title="Activar la música">
+    <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 17.5V5.7l11-2.5v12"/>
+      <path d="M9 5.7l11-2.5v2.6L9 8.3Z" fill="currentColor"/>
+      <g fill="currentColor" stroke="none">
+        <ellipse cx="6.1" cy="17.8" rx="3.8" ry="2.8" transform="rotate(-20 6.1 17.8)"/>
+        <ellipse cx="17" cy="15.4" rx="3.8" ry="2.8" transform="rotate(-20 17 15.4)"/>
+      </g>
+    </svg>
+  </button>
+  <span role="status" class="aviso"></span>
+  <main>
+    <section id="carta" class="vista" aria-labelledby="saludo">
+      <a class="redondo cerrar" href="#inicio" aria-label="Cerrar la carta"><svg class="icono" aria-hidden="true"><use href="#cerrar"/></svg></a>
+      <article class="papel">
+        <svg class="adorno" aria-hidden="true"><use href="#ramas"/></svg>
+        <h2 tabindex="-1" id="saludo">Amor,</h2>
+        <p>Quise envolverte un abrazo para Navidad, pero no hubo forma de que cupiera en el sobre. Así que te lo guardo para cuando te tenga cerquita.</p>
+        <p>Me encanta que seas la primera persona a la que quiero contarle lo que me pasa. Hasta las cosas más tontas, sobre todo si sé que te van a hacer reír.</p>
+        <p>Esta Navidad pedí un deseo. Quiero pasar contigo muchas Navidades más y todos los días normales que hay entre ellas.</p>
+        <p class="firma">Te amo demasiado, <span>mi vidita</span></p>
+        <a class="boton" href="#regalo">
+          <svg class="icono" aria-hidden="true"><use href="#paquete"/></svg>Ver mis regalos
+        </a>
+      </article>
+    </section>
+    <section id="regalo" class="vista escena" aria-labelledby="para-ti">
+      <a class="redondo cerrar" href="#carta" aria-label="Volver a la carta"><svg class="icono" aria-hidden="true"><use href="#cerrar"/></svg></a>
+      <div class="paisaje" aria-hidden="true">
+        <picture>
+          <source media="(min-aspect-ratio: 59/100)" srcset="assets/valle.webp">
+          <img alt="" src="assets/arbol.webp">
+        </picture>
+        <div class="luces"></div>
+      </div>
+      <div class="invitacion">
+        <h2 tabindex="-1" id="para-ti">Para ti, amor</h2>
+        <p id="pista">Toca un regalo para abrirlo</p>
+      </div>
+      <div class="regalitos">
+        <a class="caja" href="#besos" aria-label="Abrir el regalo rojo"><span></span></a>
+        <a class="caja" href="#vales" aria-label="Abrir el regalo blanco"><span></span></a>
+        <a class="caja" href="#cielo" aria-label="Abrir el regalo verde"><span></span></a>
+      </div>
+      <div class="pie-arbol">
+        <a class="volver" href="#carta">Volver a la carta</a>
+        <a class="boton despedida" href="#final" hidden>
+          <svg aria-hidden="true" class="icono"><use href="#estrella"/></svg>Una última sorpresa
+        </a>
+      </div>
+    </section>
+    <section id="besos" class="vista" aria-labelledby="titulo-besos">
+      <a class="redondo cerrar" href="#regalo" aria-label="Volver al árbol"><svg class="icono" aria-hidden="true"><use href="#cerrar"/></svg></a>
+      <div class="sorpresa">
+        <h2 tabindex="-1" id="titulo-besos">Besitos de reserva</h2>
+        <p>Para cuando me extrañes, amor.</p>
+        <button class="frasco" aria-label="Sacar un beso del frasco">
+          <span class="contenido-frasco">
+            <img src="assets/besos.webp" width="1254" height="1254" alt="Frasquito de corazones" draggable="false">
+            <span id="cuenta">1</span>
+          </span>
+        </button>
+        <p id="dedica" aria-live="polite">Uno en la frente, para que te duermas sabiendo cuánto te amo.</p>
+        <button class="boton" id="besito" hidden>Quiero otro beso</button>
+        <a class="volver siguiente" href="#regalo">Volver al árbol</a>
+      </div>
+    </section>
+    <section id="vales" class="vista" aria-labelledby="titulo-vales regalo-roblox">
+      <a class="redondo cerrar" href="#regalo" aria-label="Volver al árbol"><svg class="icono" aria-hidden="true"><use href="#cerrar"/></svg></a>
+      <div class="sorpresa">
+        <article class="vale">
+          <h2 tabindex="-1" id="titulo-vales">Vale por</h2>
+          <h3 id="regalo-roblox">Un juego de Roblox</h3>
+          <img class="vineta" src="assets/juego.webp" alt="Los dos ositos jugando juntos, cada uno con su mando.">
+          <p><span>Pídemelo, amor.</span> Cuéntame cómo te lo imaginas y yo lo crearé para ti.</p>
+          <footer>Para mi amor<svg class="icono" aria-hidden="true" viewBox="-18 -18 36 36"><use href="#corazon"/></svg>Sin caducidad</footer>
+        </article>
+        <a class="boton siguiente" href="#regalo">Volver al árbol</a>
+      </div>
+    </section>
+    <section id="cielo" class="vista" aria-labelledby="titulo-cielo">
+      <a class="redondo cerrar" href="#regalo" aria-label="Volver al árbol"><svg class="icono" aria-hidden="true"><use href="#cerrar"/></svg></a>
+      <div class="sorpresa">
+        <h2 tabindex="-1" id="titulo-cielo">Nuestro cielo</h2>
+        <p id="ayuda-cielo">Toca las estrellas para encenderlas y descubrir lo que dibujé para ti.</p>
+        <div class="constelacion">
+          <svg viewBox="0 0 300 266" aria-hidden="true">
+            <path class="guia" d="M150 69Q117 20 78 33Q21 39 29 95Q29 136 76 178Q108 208 150 238Q192 208 224 178Q271 136 271 95Q279 39 222 33Q183 20 150 69Z"/>
+            <g id="lineas"></g>
+            <g class="latido" transform="translate(150 124) scale(2.1)"><use href="#corazon"/></g>
+          </svg>
+        </div>
+        <p id="mensaje-cielo" aria-live="polite"></p>
+        <a class="boton siguiente" href="#regalo">Volver al árbol</a>
+        <noscript>
+          <style>
+            #ayuda-cielo, #mensaje-cielo { display:none }
+            .latido, .guia { opacity:1 }
+            .guia { stroke-dasharray:4 3 }
+          </style>
+          <p>Entre tantas estrellas, qué suerte la mía haberte encontrado a ti.</p>
+          <a href="#final" class="volver">Una última sorpresa</a>
+        </noscript>
+      </div>
+    </section>
+    <section class="vista escena" id="final" aria-labelledby="titulo-final">
+      <a class="redondo cerrar" href="#regalo" aria-label="Volver al árbol"><svg class="icono" aria-hidden="true"><use href="#cerrar"/></svg></a>
+      <div class="final-texto">
+        <h2 id="titulo-final" tabindex="-1">Te amo demasiado,<em>mi vidita</em></h2>
+      </div>
+      <div class="final-botones">
+        <button class="boton" id="repetir" hidden>
+          <svg class="icono" aria-hidden="true"><use href="#estrella"/></svg>Iluminar el cielo
+        </button>
+        <a href="#inicio" class="volver">Volver al inicio</a>
+      </div>
+    </section>
+    <section id="inicio" aria-label="Postal navideña">
+      <button hidden id="copos" class="redondo" aria-label="Nieve animada" aria-pressed="true" title="Pausar la nieve">
+        <svg class="icono" aria-hidden="true"><use href="#cristal"/></svg>
+      </button>
+      <div class="fugaz" aria-hidden="true"></div>
+      <div class="fugaz tardia" aria-hidden="true"></div>
+      <button hidden class="ositos" aria-label="Darles un abrazo a los ositos"></button>
+      <div class="dedicatoria">
+        <svg class="adorno" aria-hidden="true"><use href="#ramas"/></svg>
+        <h1 tabindex="-1"><span>Feliz Navidad,</span> <em>mi amor</em></h1>
+        <svg class="trazo" viewBox="0 0 250 26" aria-hidden="true">
+          <path fill="currentColor" d="M3 21Q95 -10 175 7C195 11 206 11 217 7Q201 16 170 9Q98 -4 3 21Z"/>
+          <path d="M222 8c-4-9-14 0 1 9 17-15 4-20-1-9Z" stroke="currentColor" stroke-width="1.8" fill="none" transform="rotate(12 222 9)"/>
+        </svg>
+        <svg class="brillo uno" aria-hidden="true"><use href="#estrella"/></svg>
+        <svg class="brillo dos" aria-hidden="true"><use href="#estrella"/></svg>
+        <svg class="brillo tres" aria-hidden="true"><use href="#estrella"/></svg>
+        <svg class="brillo cuatro" aria-hidden="true"><use href="#estrella"/></svg>
+      </div>
+      <a href="#carta" class="boton abrir">
+        <svg aria-hidden="true" class="icono sobre" viewBox="0 0 29 24">
+          <rect x="1.5" y="3" width="26" height="18.5" rx="3"/>
+          <path d="m2.6 4.4 10.3 8.4a2.6 2.6 0 0 0 3.2 0l10.3-8.4M2.8 20l7.4-7.5M26.2 20l-7.4-7.5"/>
+          <path d="M14.5 18C3 11 11.6 6 14.5 10 17.4 6 26 11 14.5 18Z" fill="#ffdda4" stroke="#bc2434" stroke-width="1.1"/>
+        </svg>Abrir mi carta
+      </a>
+    </section>
+    <div class="velo" aria-hidden="true"></div>
+  </main>
+  <div id="correo" aria-hidden="true" hidden>
+    <div class="correo-estuche">
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <linearGradient id="correo-oro" x1="0" y1="0" x2="1" y2=".2">
+            <stop stop-color="#e6aa54"/><stop offset=".25" stop-color="#fff0ba"/>
+            <stop offset=".56" stop-color="#e8b662"/><stop offset=".8" stop-color="#fff0b8"/>
+            <stop offset="1" stop-color="#dc9538"/>
+          </linearGradient>
+          <linearGradient id="correo-rojo" x1=".33" y1="0" x2=".67" y2="1">
+            <stop stop-color="#ef5742"/><stop offset=".6" stop-color="#c62631"/><stop offset="1" stop-color="#861331"/>
+          </linearGradient>
+          <radialGradient id="correo-cera" cx=".34" cy=".23" r=".78">
+            <stop stop-color="#ff9a6d"/><stop offset=".28" stop-color="#e94135"/>
+            <stop offset=".7" stop-color="#c61b2a"/><stop offset=".92" stop-color="#85132a"/>
+            <stop offset="1" stop-color="#ec492a"/>
+          </radialGradient>
+          <pattern id="correo-trama" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path d="M0 0 4 4M4 0 0 4" stroke="#ffdb95" stroke-width=".35" opacity=".25"/>
+          </pattern>
+          <path id="correo-tapa" d="M0 6Q0 0 7 0H353Q360 0 360 6L194 136Q180 147 166 136Z"/>
+          <path id="correo-bolsillo" d="M0 222V5L180 141 360 5V222Q360 230 352 230H8Q0 230 0 222Z"/>
+          <path id="correo-estrella" d="M0-8Q.9-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8"/>
+          <g id="correo-rama" fill="#ffda94">
+            <path d="M0 0Q35-6 77-30Q42-7 0 1ZM8 0Q12-13 26-15Q19-3 8 0M22-4Q37-8 44 0Q31 2 22-4M31-8Q38-24 49-26Q44-13 31-8M45-13Q57-20 69-13Q60-8 45-13M56-19Q57-29 72-36Q67-24 56-19M69-25Q79-36 91-33Q85-26 69-25"/>
+            <circle cx="48" cy="-26" r="2"/><circle cx="70" cy="-7" r="1.6"/>
+            <use href="#correo-estrella" x="93" y="-20"/>
+          </g>
+        </defs>
+      </svg>
+      <div class="correo-dorso correo-cae">
+        <div class="correo-solapa">
+          <svg viewBox="0 0 360 230">
+            <use href="#correo-tapa" fill="#831331" stroke="#f5a046" stroke-width="2"/>
+            <use href="#correo-tapa" fill="url(#correo-trama)"/>
+            <path d="M14 6 168 126Q180 135 192 126L346 6Z" stroke="url(#correo-oro)" fill="none" stroke-width="1.3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="correo-hoja">
+        <span>Amor,</span>
+        <svg viewBox="0 0 240 72" fill="none">
+          <path d="M0 4H240M0 20H230M0 36H239M0 52H181" stroke="#9e6255" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+        </svg>
+      </div>
+      <div class="correo-frente correo-cae">
+        <svg viewBox="0 0 360 230">
+          <use href="#correo-bolsillo" fill="url(#correo-rojo)"/>
+          <path d="M0 223 161 103Q180 90 199 103L360 223V197L188 93H172L0 197Z" opacity=".2" fill="#58061c"/>
+          <path d="M0 222 163 107Q180 95 197 107L360 222Q360 230 352 230H8Q0 230 0 222Z" fill="url(#correo-rojo)" stroke="#ef6e54" stroke-width=".9"/>
+          <use href="#correo-bolsillo" fill="url(#correo-trama)"/>
+          <path d="M8 22V213Q8 222 16 222H344Q352 222 352 213V22M8 216 148 119M352 216 212 119" fill="none" stroke="url(#correo-oro)" stroke-width="1"/>
+          <g fill="#ffdc92">
+            <use href="#correo-rama" transform="translate(190 197)"/>
+            <use href="#correo-rama" transform="translate(170 197) scale(-1 1)"/>
+            <use href="#correo-estrella" x="180" y="196"/>
+          </g>
+        </svg>
+        <div class="correo-solapa">
+          <svg viewBox="0 0 360 230">
+            <use href="#correo-tapa" y="4" fill="#5e001b" opacity=".35"/>
+            <use href="#correo-tapa" fill="url(#correo-rojo)" stroke="#f7875d"/>
+            <use href="#correo-tapa" fill="url(#correo-trama)"/>
+            <path d="M14 6 168 126Q180 135 192 126L346 6Z" fill="none" stroke="url(#correo-oro)" stroke-width="1.6"/>
+            <use href="#correo-estrella" x="180" y="48" fill="#ffe7ae"/>
+            <path d="M124 48H168M192 48H236" stroke="url(#correo-oro)"/>
+          </svg>
+        </div>
+        <svg class="correo-sello" viewBox="-44 -44 88 88">
+          <path d="M-3-38Q7-41 17-35C28-29 34-30 36-15Q42 0 36 10C33 18 35 26 22 30Q14 35 6 37C-4 39-8 36-18 35Q-31 32-34 21C-36 12-42 10-39-2Q-41-12-34-20C-28-28-30-30-19-33Z" fill="url(#correo-cera)" stroke="#ed7844"/>
+          <circle r="31.5" stroke="#8b0c26" stroke-width="2" fill="none"/>
+          <circle r="30" stroke="url(#correo-oro)" stroke-width="1.5" fill="url(#correo-cera)"/>
+          <circle r="26" fill="none" stroke="#ffcf8f" stroke-width="1.7" stroke-linecap="round" stroke-dasharray=".1 5"/>
+          <path d="M0 18C-6 11-19 4-18-6C-18-16-6-19 0-9C6-19 18-16 18-6C19 3 8 10 0 18Z" fill="#790d21" transform="translate(0 2.4)"/>
+          <path d="M0 18C-6 11-19 4-18-6C-18-16-6-19 0-9C6-19 18-16 18-6C19 3 8 10 0 18Z" fill="url(#correo-oro)" stroke="#fff6d3" stroke-width=".8"/>
+          <path d="M-14-5Q-14-12-8-11" fill="none" stroke="#fff7d9" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script src="magia.js" defer></script>
+  <script src="postal.js" defer></script>
+</body>
+</html>
